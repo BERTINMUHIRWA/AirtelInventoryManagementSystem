@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Employee</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            background: #f4f6f9;
+        }
+
+        /* LEFT SIDE - FORM */
+        .form-section {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+        }
+
+        .form-box {
+            width: 350px;
+        }
+
+        h2 {
+            color: #E4002B;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 13px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #E4002B;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #E4002B;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #c10024;
+        }
+
+        .back {
+            display: block;
+            margin-top: 12px;
+            text-align: center;
+            color: #E4002B;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        /* RIGHT SIDE - BRANDING */
+        .info-section {
+            flex: 1;
+            background: linear-gradient(135deg, #E4002B, #8B001A);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .info-box {
+            max-width: 400px;
+        }
+
+        .info-box h1 {
+            margin-bottom: 10px;
+            font-size: 26px;
+        }
+
+        .info-box p {
+            font-size: 14px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .badge {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 6px 12px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- LEFT SIDE -->
+<div class="form-section">
+    <div class="form-box">
+
+        <h2>Add Employee</h2>
+
+        <form th:action="@{/employees/add}" th:object="${employee}" method="post">
+
+            <label>Name *</label>
+            <input type="text" th:field="*{name}" required />
+
+            <label>Email</label>
+            <input type="email" th:field="*{email}" />
+
+            <label>Department</label>
+            <input type="text" th:field="*{department}" />
+
+            <label>Phone</label>
+            <input type="text" th:field="*{phone}" />
+
+            <button type="submit">Save Employee</button>
+
+        </form>
+
+        <a class="back" th:href="@{/employees}">← Back to Employee List</a>
+
+    </div>
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="info-section">
+    <div class="info-box">
+
+        <h1>Airtel Inventory System</h1>
+
+        <p>
+            Manage employees efficiently within the Airtel Asset & Inventory Management System.
+            Assign roles, track departments, and maintain structured records for better operations.
+        </p>
+
+        <div class="badge">Secure • Fast • Reliable</div>
+
+    </div>
+</div>
+
+</body>
+</html>

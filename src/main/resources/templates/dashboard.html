@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            background: linear-gradient(180deg, #E4002B, #8B001A);
+            position: fixed;
+            left: 0;
+            top: 0;
+            color: white;
+            padding-top: 20px;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Icons (single color style) */
+        .icon {
+            font-size: 14px;
+            width: 18px;
+            text-align: center;
+            opacity: 0.9;
+        }
+
+        /* Main content */
+        .main {
+            margin-left: 240px;
+            padding: 20px;
+        }
+
+        .topbar {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .topbar h2 {
+            margin: 0;
+            color: #E4002B;
+            font-size: 20px;
+        }
+
+        .logout-btn {
+            background: #E4002B;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #c10024;
+        }
+
+        /* Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-left: 4px solid #E4002B;
+        }
+
+        .card h3 {
+            margin: 0;
+            color: #333;
+        }
+
+        .card p {
+            margin-top: 10px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        .content-box {
+            margin-top: 25px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>IMS Dashboard</h2>
+
+    <a th:href="@{/assets}">
+        <span class="icon">■</span> Assets
+    </a>
+
+    <a th:href="@{/employees}">
+        <span class="icon">■</span> Employees
+    </a>
+
+    <a th:href="@{/assignments}">
+        <span class="icon">■</span> Assignments
+    </a>
+
+    <a th:href="@{/audit-logs}">
+        <span class="icon">■</span> Audit Logs
+    </a>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <div class="topbar">
+        <h2>Welcome to Dashboard</h2>
+
+        <form th:action="@{/logout}" method="post">
+            <button class="logout-btn" type="submit">Logout</button>
+        </form>
+    </div>
+
+    <!-- CARDS -->
+    <div class="cards">
+        <div class="card">
+            <h3>Assets</h3>
+            <p>Manage all company assets</p>
+        </div>
+
+        <div class="card">
+            <h3>Employees</h3>
+            <p>Manage employee records</p>
+        </div>
+
+        <div class="card">
+            <h3>Assignments</h3>
+            <p>Track asset assignments</p>
+        </div>
+
+        <div class="card">
+            <h3>Audit Logs</h3>
+            <p>View system activity logs</p>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <p>
+            Here you can manage assets, employees, assignments, and audit logs in a structured and secure way.
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>

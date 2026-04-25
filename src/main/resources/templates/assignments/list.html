@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Assignments</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(90deg, #E4002B, #8B001A);
+            color: white;
+            padding: 15px 20px;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: 18px;
+        }
+
+        /* Container */
+        .container {
+            padding: 20px;
+        }
+
+        /* Top actions */
+        .actions {
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 8px 12px;
+            background: #E4002B;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-right: 10px;
+        }
+
+        .btn:hover {
+            background: #c10024;
+        }
+
+        .btn-secondary {
+            background: #555;
+        }
+
+        .btn-secondary:hover {
+            background: #333;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        th {
+            background: #E4002B;
+            color: white;
+            text-align: left;
+            padding: 12px;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+            color: #333;
+        }
+
+        tr:hover {
+            background: #f9f9f9;
+        }
+
+        /* Action link */
+        .return {
+            color: #E4002B;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .return:hover {
+            text-decoration: underline;
+        }
+
+        /* Status badge */
+        .status {
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            background: #eee;
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <h2>Asset Assignments</h2>
+</div>
+
+<!-- CONTENT -->
+<div class="container">
+
+    <!-- ACTIONS -->
+    <div class="actions">
+        <a class="btn" th:href="@{/assignments/assign}">+ Assign New Asset</a>
+        <a class="btn btn-secondary" th:href="@{/dashboard}">Back to Dashboard</a>
+    </div>
+
+    <!-- TABLE -->
+    <table>
+        <thead>
+            <tr>
+                <th>Asset</th>
+                <th>Employee</th>
+                <th>Assigned Date</th>
+                <th>Expected Return</th>
+                <th>Actual Return</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr th:each="assignment : ${assignments}">
+                
+                <td th:text="${assignment.asset.name}"></td>
+                <td th:text="${assignment.employee.name}"></td>
+                <td th:text="${assignment.assignedDate}"></td>
+                <td th:text="${assignment.expectedReturnDate}"></td>
+                <td th:text="${assignment.actualReturnDate}"></td>
+
+                <td>
+                    <span class="status" th:text="${assignment.status}"></span>
+                </td>
+
+                <td>
+                    <a class="return"
+                       th:href="@{'/assignments/return/' + ${assignment.id}}">
+                       Return
+                    </a>
+                </td>
+
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

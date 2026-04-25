@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Assign Asset</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            display: flex;
+            background: #f4f6f9;
+        }
+
+        /* LEFT SIDE - FORM */
+        .form-section {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+        }
+
+        .form-box {
+            width: 360px;
+        }
+
+        h2 {
+            color: #E4002B;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 13px;
+            color: #333;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        select:focus, input:focus {
+            border-color: #E4002B;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #E4002B;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #c10024;
+        }
+
+        .back {
+            display: block;
+            margin-top: 12px;
+            text-align: center;
+            color: #E4002B;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        /* RIGHT SIDE - INFO */
+        .info-section {
+            flex: 1;
+            background: linear-gradient(135deg, #E4002B, #8B001A);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .info-box {
+            max-width: 400px;
+        }
+
+        .info-box h1 {
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .info-box p {
+            font-size: 14px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .badge {
+            margin-top: 15px;
+            display: inline-block;
+            padding: 6px 12px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- LEFT SIDE -->
+<div class="form-section">
+    <div class="form-box">
+
+        <h2>Assign Asset</h2>
+
+        <form th:action="@{/assignments/assign}" method="post">
+
+            <label>Select Asset</label>
+            <select name="assetId" required>
+                <option th:each="asset : ${assets}"
+                        th:value="${asset.id}"
+                        th:text="${asset.name}">
+                </option>
+            </select>
+
+            <label>Select Employee</label>
+            <select name="employeeId" required>
+                <option th:each="employee : ${employees}"
+                        th:value="${employee.id}"
+                        th:text="${employee.name}">
+                </option>
+            </select>
+
+            <label>Return Date</label>
+            <input type="date" name="returnDate" />
+
+            <button type="submit">Assign Asset</button>
+
+        </form>
+
+        <a class="back" th:href="@{/assignments}">← Back to Assignment List</a>
+
+    </div>
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="info-section">
+    <div class="info-box">
+
+        <h1>Asset Assignment Module</h1>
+
+        <p>
+            Assign company assets to employees efficiently and track ownership, usage,
+            and return schedules within the Airtel Inventory Management System.
+        </p>
+
+        <div class="badge">Secure • Trackable • Organized</div>
+
+    </div>
+</div>
+
+</body>
+</html>

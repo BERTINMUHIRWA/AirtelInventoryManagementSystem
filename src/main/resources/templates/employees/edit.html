@@ -1,0 +1,18 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Employee</title>
+</head>
+<body>
+<h2>Edit Employee</h2>
+<form th:action="@{'/employees/edit/' + ${employee.id}}" th:object="${employee}" method="post">
+    <label>Name:</label><input type="text" th:field="*{name}" required/><br/>
+    <label>Email:</label><input type="email" th:field="*{email}"/><br/>
+    <label>Department:</label><input type="text" th:field="*{department}"/><br/>
+    <label>Phone:</label><input type="text" th:field="*{phone}"/><br/>
+    <button type="submit">Update</button>
+</form>
+<a th:href="@{/employees}">Back to Employee List</a>
+</body>
+</html>
